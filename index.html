@@ -4,7 +4,7 @@
 <meta name="claude:search" content="نموذج تجريبي بالعربي لتطبيق عهد أجهزة IT في مصنع موتوسيكلات. فيه كروت للمصانع، وعهدة كل موظف، وQR، وإرفاق ورقة التسليم، وصلاحيات. IT asset inventory prototype.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
+<script>const SUPABASE_URL='https://yjlxottlyvpiupcaowew.supabase.co',SUPABASE_KEY='sb_publishable_JeZcCFcaa0K_9usLI03c5g_CYp73WKg';</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,11 +50,14 @@ dialog{width:min(360px,92vw);background:var(--s1);color:var(--ink);border:1px so
 @media(max-width:600px){.auth{height:620px}.art,.flip .art{clip-path:polygon(0 0,100% 0,100% 28%,0 34%)}.side{width:100%;top:220px}.hi{width:100%;left:0;bottom:auto;height:200px;align-items:center;text-align:center}.hi b{font-size:22px}.hi br{display:none}.hi img{width:88px;margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head><body><div id="login"><div class="auth" id="auth">
+<style>.ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:#000b}.ov[hidden]{display:none}
+.sheet{width:min(360px,100%);max-height:90vh;overflow:auto;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:center;padding:20px}
+#fab,.ov button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style></head><body><div id="login"><div class="auth" id="auth">
 <div class="art"></div>
 <div class="side f1"><h2>Login</h2>
 <label class="fl"><input id="le" type="email" autocomplete="email" placeholder=" "><span>Email</span></label>
-<label class="fl"><input id="lp" type="password" placeholder=" "><span>Password</span></label>
+<label class="fl"><input id="lp" type="password" placeholder=" " autocomplete="current-password"><span>Password</span><button type="button" id="eye" class="ln" aria-label="إظهار / إخفاء الباسورد" style="position:absolute;right:0;top:14px;line-height:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
 <button class="pri" id="lg">Sign in</button><small class="warn" id="lm" role="alert"></small>
 <p>Don't have an account? <button type="button" class="ln" data-flip>Request access</button></p></div>
 <div class="side f2"><h2>Request access</h2><p>Accounts are created by the IT admin only. Send your work email to <b>Eng. Adham</b> or the app admin.</p><button type="button" class="pri" data-flip>Back to login</button></div>
@@ -62,12 +65,12 @@ dialog{width:min(360px,92vw);background:var(--s1);color:var(--ink);border:1px so
 <div class="hi h2w"><b>WELCOME!</b><em>Abu Hawa IT · Sadat</em></div>
 </div></div>
 <main id="app"></main>
-<button id="fab" aria-label="فريق IT" onclick="document.getElementById('it').showModal()">IT</button>
-<dialog id="it" dir="ltr"><h3>IT Team</h3>
+<button id="fab" type="button" aria-label="فريق IT" aria-expanded="false">IT</button>
+<div id="it" class="ov" hidden><div class="sheet" dir="ltr" role="dialog" aria-label="IT Team"><h3>IT Team</h3>
 <div class="boss"><i>👨‍💼</i><b>Eng. Adham</b><small>IT Manager / Team Leader</small></div>
 <div class="link"></div>
 <div class="engs"><div class="eng"><i>👨‍💻</i><b>Eng. Mohamed</b><small>IT Engineer</small></div><div class="eng"><i>👨‍💻</i><b>Eng. Ziad</b><small>IT Engineer</small></div></div>
-<button onclick="this.closest('dialog').close()">Close</button></dialog>
+<button type="button" id="itx">Close</button></div></div>
 <script>
 const I=p=>`<svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const TANK='<path fill="#f5b400" d="M6 44C8 30 22 24 36 25c12 1 20 8 22 17-8 6-18 4-26 7-9 3-19 3-26-5z"/><path d="M26 25v-5h10v5"/>';
@@ -77,25 +80,37 @@ const ENGINE=I('<path fill="#9ca3af" d="M20 8h24v22H20z"/><path d="M14 12h36M14 
 const POT=I('<path fill="#c62828" d="M12 26h40v20a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z"/><path d="M12 32H4M52 32h8M10 26h44M16 24c4-10 28-10 32 0M28 14h8"/>');
 const F=[['التجميع','🏍️'],['الترس','⚙️'],['الجنط','🛞'],['العجل','🚲'],['المحركات',ENGINE],['المكابس','🗜️'],['تصنيع التانك',I(TANK)],['دهان التانك',I(TANK+GUN)],['البلاستيك',I(PART)],['دهان البلاستيك',I(PART+GUN)],['الحلل',POT],['الإدارة','🏢'],['المدرسة','🎓'],['أخرى','📦']];
 const S=['يعمل','تحت الصيانة','مخزن','مستبعد','مفقود'];
-const T={PC:'كمبيوتر',MON:'شاشة',PRN:'طابعة',ATT:'بصمة',RTR:'راوتر',AP:'اكسيس بوينت',LAB:'لابتوب'};
+const T={PC:'كمبيوتر',MON:'شاشة',PRN:'طابعة',ATT:'بصمة',RTR:'راوتر',AP:'اكسيس بوينت',LAB:'لابتوب',MS:'ماوس',KB:'كيبورد',OT:'أخرى'};
 let D=[],COST={},STOCK=[],DOC={},TEAM=[],boss=false,admin=false,view=['home'];
 const app=document.getElementById('app');
 function dep(k){const n=new Date(),d=new Date(k.d);let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth()-(n.getDate()<d.getDate()?1:0);return (k.v-k.s)*Math.min(24,Math.max(0,m))/24}
 const money=n=>n.toLocaleString('en',{maximumFractionDigits:2})+' ج';
 const e=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const go=(...v)=>{view=v;draw();scrollTo(0,0)};
+const SO=[[0,'شغال'],[1,'في صيانة'],[5,'بايظ']],ns=x=>x.st===1?1:x.st===5?5:0,qo=x=>x.n_ok??(ns(x)===0?1:0),qm=x=>x.n_maint??(ns(x)===1?1:0),qb=x=>x.n_bad??(ns(x)===5?1:0),qt=x=>qo(x)+qm(x)+qb(x),sn=x=>x.f==='المخزن'?SO.find(o=>o[0]===ns(x))[1]:S[x.st];
 const inF=f=>D.filter(x=>x.f===f);
 const users=(L=D)=>[...new Set(L.map(x=>x.u))];
-const row=x=>`<button class="card" data-go="dev,${D.indexOf(x)}"><b>${x.t} ${e(x.m)}</b><small>${x.c} | ${e(x.u)} | ${S[x.st]}</small></button>`;
+const row=x=>`<button class="card" data-go="dev,${D.indexOf(x)}"><b>${x.t} ${e(x.m)}</b><small>${x.c} | ${e(x.u)} | ${sn(x)}</small></button>`;
 const head=(t,s,back)=>`<header><b>${e(t)}</b>${e(s)}</header>${back?`<div class="bar"><button data-go="${back}">رجوع</button></div>`:''}`;
 function draw(){
  const [v,a]=view;let h='',qr;
  if(v==='home'){h=`<header class="hero"><div class="plate"><img src="${document.getElementById('lgimg').src}" alt="HAWA logo"><em>IT</em></div><b dir="ltr">Abu Hawa Factory</b><div class="branch">📍 Sadat Branch</div></header>`+`<div class="bar"><button id="out">Logout</button><button data-go="stock">Stock</button><button data-csv="">Excel</button>${boss?'<button data-go="cost">Costs</button><button data-go="team">Users</button>':''}</div><div class="grid">`+F.map((f,i)=>`<button class="tile" data-go="fac,${f[0]}"><i>${f[1]}</i>${f[0]}<small>${inF(f[0]).length} جهاز</small></button>`).join('')+'</div>'}
  if(v==='fac'){h=head(a,`${inF(a).length} جهاز، ${inF(a).filter(x=>x.st===1).length} في الصيانة`,'home')+`${admin?'<div class="bar"><button class="pri" data-go="add,${a}">+ موظف / جهاز جديد</button></div>':''}<div class="bar"><button data-csv="${a}">Excel للمصنع ده</button></div><input id="q" placeholder="دور باسم أو كود أو سيريال"><div id="res"></div>`}
- if(v==='add'){const [,fc,who='']=view,f=(id,l,val='')=>`<label>${l}<input id="${id}" value="${e(val)}"></label>`;h=head('إضافة جهاز',fc==='المخزن'?'جهاز احتياطي في المكتب':'مصنع '+fc,fc==='المخزن'?'stock':'fac,'+fc)+`<div class="card">${f('nu','اسم الموظف',who||(fc==='المخزن'?'المخزن':''))}${f('nd','القسم',inF(fc).find(x=>x.u===who)?.d||'')}<label>نوع الجهاز<select id="nt">${Object.entries(T).filter(([k])=>view[1]!=='المخزن'||['PC','MON','LAB','PRN'].includes(k)).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>${f('nm','الشركة والموديل')}${f('ns','السيريال')}${f('cpu','المعالج')}${f('ram','الرامات')}${f('hdd','الهارد')}${f('ncode','كود الجهاز (سيبه فاضي يتعمل لوحده)')}<label>تاريخ الشراء<input id="nb" type="date"></label>${boss?'<label>تكلفة الشراء (جنيه)<input id="nco" type="number" min="0"></label>':''}<button class="pri" id="add">إضافة</button><small class="warn" id="msg"></small></div>`}
+ if(v==='add'){const [,fc,who='']=view,f=(id,l,val='')=>`<label>${l}<input id="${id}" value="${e(val)}"></label>`;h=head('إضافة جهاز',fc==='المخزن'?'جهاز جديد في المخزن':'مصنع '+fc,fc==='المخزن'?'devs':'fac,'+fc)+`<div class="card">${f('nu','اسم الموظف',who||(fc==='المخزن'?'المخزن':''))}${f('nd','القسم',inF(fc).find(x=>x.u===who)?.d||'')}<label>نوع الجهاز<select id="nt">${Object.entries(T).filter(([k])=>view[1]!=='المخزن'||['PC','MON','LAB','PRN','MS','KB','OT'].includes(k)).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>${f('nm','الشركة والموديل')}${f('ns','السيريال')}${f('cpu','المعالج')}${f('ram','الرامات')}${f('hdd','الهارد')}${f('ncode','كود الجهاز (سيبه فاضي يتعمل لوحده)')}${fc==='المخزن'?f('nq','الكمية','1'):''}<label>تاريخ الشراء<input id="nb" type="date"></label>${boss?'<label>تكلفة الشراء (جنيه)<input id="nco" type="number" min="0"></label>':''}<button class="pri" id="add">إضافة</button><small class="warn" id="msg"></small></div>`}
  if(v==='user'){const [,fc,who]=view,L=inF(fc).filter(x=>x.u===who);qr='أبو حوا|EMP|'+users().indexOf(who);h=head('عهدة '+who,(L[0]?.d||'')+' - '+fc,'fac,'+fc)+(admin?`<div class="bar"><button class="pri" data-go="add,${fc},${e(who)}">+ جهاز للموظف ده</button></div>`:'')+L.map(row).join('')+`<div class="card">ورقة التسليم ${DOC[who]?`<img class="doc" src="${DOC[who]}" alt="ورقة التسليم">`:'<small class="warn">ناقص توقيع</small>'}${admin?'<input type="file" id="file" accept="image/*">':''}</div><div id="qr"></div>`}
- if(v==='dev'){const x=D[+a];qr=x.c;const dis=admin?'':'disabled';h=head(x.t+' '+x.m,x.c,x.f==='المخزن'?'stock':'fac,'+x.f)+`<div class="card">السيريال / IP: ${e(x.s||'غير مسجل')}<br>تاريخ الشراء: ${x.bought||'غير مسجل'}<label>المستخدم<input id="u" value="${e(x.u)}" ${dis}></label><label>الحالة<select id="st" ${dis}>${S.map((s,i)=>`<option value="${i}" ${i===x.st?'selected':''}>${s}</option>`).join('')}</select></label><label>المواصفات<input id="sp" value="${e(x.spec)}" placeholder="معالج / رامات / هارد" ${dis}></label>${admin?`<label>المصنع (لتسليم جهاز احتياطي اختار المصنع)<select id="ef">${['المخزن',...F.map(f=>f[0])].map(n=>`<option ${n===x.f?'selected':''}>${n}</option>`).join('')}</select></label><label>الكود<input id="ec" value="${e(x.c)}"></label><label>الشركة والموديل<input id="em" value="${e(x.m)}"></label><label>السيريال / IP<input id="es" value="${e(x.s||'')}"></label><label>القسم<input id="ed" value="${e(x.d||'')}"></label><label>تاريخ الشراء<input id="eb" type="date" value="${x.bought||''}"></label>${boss?`<label>تكلفة الشراء (جنيه)<input id="eco" type="number" min="0" value="${COST[x.id]?COST[x.id].v:''}"></label>`:''}<button class="pri" id="save" data-c="${a}">حفظ</button><small class="warn" id="msg"></small>`:''}</div>${boss?`<div class="card"><b>التكلفة والإهلاك</b><small>${COST[x.id]?`التكلفة ${money(COST[x.id].v)}<br>تاريخ التشغيل ${COST[x.id].d}<br>الإهلاك المتراكم ${money(dep(COST[x.id]))}<br>صافي القيمة ${money(COST[x.id].v-dep(COST[x.id]))}`:'التكلفة مش مسجلة'}</small></div>`:''}<div class="card">سجل الحركة<small>${x.log.map(e).join('<br>')||'لا يوجد'}</small></div><div id="qr"></div>`}
- if(v==='stock'){const ok=x=>x.k==='حبر'||['ماوس','كيبورد'].includes(x.n),kinds=['كمبيوتر','شاشة','لابتوب','طابعة'],spare=D.filter(x=>x.st===2&&kinds.includes(x.t)),sum=k=>STOCK.filter(ok).reduce((a,x)=>a+(x[k]||0),0);h=head('المخزن','أجهزة وكيبورد وماوس وأحبار','home')+`<div class="grid"><div class="card">سليم<strong class="num">${sum('q')}</strong></div><div class="card">بايظ<strong class="num bad">${sum('bad')}</strong></div></div>`+STOCK.map((x,i)=>!ok(x)?'':`<div class="card"><b>${e(x.n)}</b><small>${e(x.k)} | سليم: ${x.q} | بايظ: ${x.bad||0}</small>${x.q<=2?'<small class="warn">قرب يخلص</small>':''}<small>${(x.log||[]).slice(-3).map(e).join('<br>')}</small>${admin?`<div class="bar"><button data-i="${i}" data-a="add">+ سليم</button><select id="emp${i}">${users().map(u=>`<option>${e(u)}</option>`).join('')}</select><button data-i="${i}" data-a="issue">صرف للموظف</button><button data-i="${i}" data-a="broke">باظ</button><button data-i="${i}" data-a="unbad">- من البايظ</button></div>`:''}</div>`).join('')+(admin?`<div class="card"><label>حبر جديد<input id="sn" placeholder="نوع الحبر / الطابعة"></label><label>النوع<select id="sk"><option>حبر</option></select></label><label>الكمية السليمة<input id="sq" type="number" min="0" value="1"></label><button class="pri" id="sadd">إضافة</button></div>`:'')+`<div class="card"><b>أجهزة احتياطية (${spare.length})</b><small>${kinds.map(k=>`${k}: ${spare.filter(x=>x.t===k).length}`).join(' | ')}</small>${admin?'<div class="bar"><button class="pri" data-go="add,المخزن">+ جهاز احتياطي</button></div>':''}</div>`+spare.map(row).join('')}
+ if(v==='dev'){const x=D[+a];qr=x.c;const dis=admin?'':'disabled';h=head(x.t+' '+x.m,x.c,x.f==='المخزن'?'devs':'fac,'+x.f)+`<div class="card">السيريال / IP: ${e(x.s||'غير مسجل')}<br>تاريخ الشراء: ${x.bought||'غير مسجل'}<label>المستخدم<input id="u" value="${e(x.u)}" ${dis}></label>${x.f==='المخزن'?`<label>شغال (عدد)<input id="qo" type="number" min="0" value="${qo(x)}" ${dis}></label><label>في صيانة (عدد)<input id="qm" type="number" min="0" value="${qm(x)}" ${dis}></label><label>بايظ (عدد)<input id="qb" type="number" min="0" value="${qb(x)}" ${dis}></label>`:`<label>الحالة<select id="st" ${dis}>${S.map((s,i)=>`<option value="${i}" ${i===x.st?'selected':''}>${s}</option>`).join('')}</select></label>`}<label>المواصفات<input id="sp" value="${e(x.spec)}" placeholder="معالج / رامات / هارد" ${dis}></label>${admin?`<label>المصنع (لتسليم جهاز احتياطي اختار المصنع)<select id="ef">${['المخزن',...F.map(f=>f[0])].map(n=>`<option ${n===x.f?'selected':''}>${n}</option>`).join('')}</select></label><label>الكود<input id="ec" value="${e(x.c)}"></label><label>الشركة والموديل<input id="em" value="${e(x.m)}"></label><label>السيريال / IP<input id="es" value="${e(x.s||'')}"></label><label>القسم<input id="ed" value="${e(x.d||'')}"></label><label>تاريخ الشراء<input id="eb" type="date" value="${x.bought||''}"></label>${boss?`<label>تكلفة الشراء (جنيه)<input id="eco" type="number" min="0" value="${COST[x.id]?COST[x.id].v:''}"></label>`:''}<button class="pri" id="save" data-c="${a}">حفظ</button><small class="warn" id="msg"></small>${boss?`<button class="danger" data-deldev="${x.id}" data-back="${x.f==='المخزن'?'devs':'fac,'+x.f}">مسح الجهاز</button>`:''}`:''}</div>${boss?`<div class="card"><b>التكلفة والإهلاك</b><small>${COST[x.id]?`التكلفة ${money(COST[x.id].v)}<br>تاريخ التشغيل ${COST[x.id].d}<br>الإهلاك المتراكم ${money(dep(COST[x.id]))}<br>صافي القيمة ${money(COST[x.id].v-dep(COST[x.id]))}`:'التكلفة مش مسجلة'}</small></div>`:''}<div class="card">سجل الحركة<small>${x.log.map(e).join('<br>')||'لا يوجد'}</small></div><div id="qr"></div>`}
+ if(v==='stock'){const ink=STOCK.filter(x=>x.k==='حبر'),dv=D.filter(x=>x.f==='المخزن');h=head('المخزن','اختار القسم','home')+`<div class="grid"><button class="tile" data-go="inks"><i>🖨️</i>Cartridges<small>الأحبار: ${ink.reduce((a,x)=>a+x.q,0)} قطعة | ${ink.length} نوع</small></button><button class="tile" data-go="devs"><i>💻</i>Devices<small>الأجهزة: ${dv.reduce((a,x)=>a+qt(x),0)} قطعة</small></button></div>`}
+ if(v==='inks'){const inks=STOCK.map((x,i)=>[x,i]).filter(([x])=>x.k==='حبر'),m=view[1]||new Date().toISOString().slice(0,7),by={},names=users().filter(u=>u!=='المخزن');
+ inks.forEach(([x])=>(x.log||[]).forEach(l=>{const p=l.split(' | ');if(!p[0].startsWith(m))return;const o=by[x.n]=by[x.n]||{t:0,r:[]},c=+p[2]||1;o.t+=c;o.r.push([p[0],p[1],c])}));
+ const total=Object.values(by).reduce((a,x)=>a+x.t,0);
+ h=head('Cartridges - الأحبار','كل نوع في صف لوحده','stock')+(admin?`<div class="card"><b>إضافة نوع حبر</b><label>الاسم<input id="sn" placeholder="مثال: HP 85A"></label><label>الكمية<input id="sq" type="number" min="0" value="1"></label><button class="pri" id="sadd">إضافة نوع حبر</button></div>`:'')
+ +(inks.map(([x,i])=>`<div class="card"><label>اسم الحبر<input id="nm${i}" value="${e(x.n)}" ${admin?'':'disabled'}></label><small>الكمية: <strong class="num" style="display:inline;font-size:22px">${x.q}</strong></small>${x.q<=2?'<small class="warn">قرب يخلص</small>':''}${admin?`<div class="bar"><button data-i="${i}" data-a="name">حفظ الاسم</button>${boss?`<button class="danger" data-del="${x.id}">مسح</button>`:''}</div><div class="bar"><input id="n${i}" type="number" min="0" value="1" style="width:76px;margin:0"><button data-i="${i}" data-a="add">+ إضافة</button><button data-i="${i}" data-a="less">- نقص</button><button data-i="${i}" data-a="set">تعديل الكمية</button></div><div class="bar"><select id="emp${i}">${names.map(u=>`<option>${e(u)}</option>`).join('')}</select><button class="pri" data-i="${i}" data-a="issue">صرف للموظف</button></div>`:''}</div>`).join('')||'<div class="card"><small>لسه مفيش أنواع حبر</small></div>')
+ +`<h3>التقرير الشهري (${total} حبرة)</h3><div class="card"><label>الشهر<input id="rm" type="month" value="${m}"></label></div><div class="bar"><button class="pri" data-xl="${m}">تصدير تقرير الشهر (Excel)</button></div>`
+ +(Object.keys(by).length?Object.entries(by).map(([n,x])=>`<div class="card"><b>${e(n)}: ${x.t}</b><small>${x.r.sort((a,b)=>a[0]<b[0]?-1:1).map(r=>`يوم ${e(r[0].slice(8))}/${e(r[0].slice(5,7))} - ${e(r[1])}: ${r[2]}`).join('<br>')}</small></div>`).join(''):'<div class="card"><small>مفيش صرف في الشهر ده</small></div>')}
+ if(v==='devs'){const L=D.map((x,i)=>[x,i]).filter(([x])=>x.f==='المخزن'),sum=f=>L.reduce((a,[x])=>a+f(x),0),types=[...new Set(L.map(([x])=>x.t))],
+ ctl=(x,k,l,n)=>`<span>${l}: <b>${n}</b></span><button data-cnt="${x.id}:${k}:1">+</button><button data-cnt="${x.id}:${k}:-1">-</button>`;
+ h=head('Devices - الأجهزة','كل نوع في صف واحد وبعدد القطع','stock')+`<div class="grid"><div class="card">شغال<strong class="num">${sum(qo)}</strong></div><div class="card">في صيانة<strong class="num">${sum(qm)}</strong></div><div class="card">بايظ<strong class="num bad">${sum(qb)}</strong></div></div>`+(admin?'<div class="bar"><button class="pri" data-go="add,المخزن">+ إضافة جهاز</button></div>':'')
+ +(types.map(t=>{const R=L.filter(([x])=>x.t===t);return `<h3>${e(t)} (${R.reduce((a,[x])=>a+qt(x),0)})</h3>`+R.map(([x,i])=>`<div class="card"><b>${e(x.t)} ${e(x.m)}</b><small>${e(x.c)} | ${e(x.s||'بدون سيريال')}</small><small>الإجمالي: <strong class="num" style="display:inline;font-size:22px">${qt(x)}</strong></small>${admin?`<div class="bar">${ctl(x,'o','شغال',qo(x))}</div><div class="bar">${ctl(x,'m','في صيانة',qm(x))}</div><div class="bar">${ctl(x,'b','بايظ',qb(x))}</div><div class="bar"><button data-go="dev,${i}">تعديل</button>${boss?`<button class="danger" data-deldev="${x.id}" data-back="devs">مسح</button>`:''}</div>`:`<small>شغال ${qo(x)} | صيانة ${qm(x)} | بايظ ${qb(x)}</small>`}</div>`).join('')}).join('')||'<div class="card"><small>لسه مفيش أجهزة</small></div>')}
  if(v==='cost'&&boss){const L=D.filter(x=>COST[x.id]),t=L.reduce((a,x)=>a+COST[x.id].v,0),c=L.reduce((a,x)=>a+dep(COST[x.id]),0);h=head('التكلفة والإهلاك','للأدمن بس - قسط ثابت على سنتين','home')+`<div class="card">إجمالي التكلفة: <b>${money(t)}</b><br>الإهلاك المتراكم: <b>${money(c)}</b><br>صافي القيمة: <b>${money(t-c)}</b><small class="warn">${D.length-L.length} جهاز من غير تكلفة مسجلة</small></div>`+L.map(x=>`<button class="card" data-go="dev,${D.indexOf(x)}"><b>${x.t} ${e(x.m)}</b><small>${e(x.u)} | التكلفة ${money(COST[x.id].v)} | الصافي ${money(COST[x.id].v-dep(COST[x.id]))}</small></button>`).join('')}
  if(v==='team'&&boss){h=head('Users','Admin only','home')+TEAM.map(p=>`<div class="card">${e(p.name)}<select data-p="${p.id}">${['admin','editor','viewer','disabled'].map(x=>`<option ${p.role===x?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}
  app.innerHTML=h;
@@ -117,8 +132,16 @@ async function load(){
  $l('login').hidden=true;draw()}
 function exportCsv(f){const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
  const h=['الكود','النوع','الموديل','السيريال','المستخدم','القسم','المصنع','الحالة','المواصفات','تاريخ الشراء'];if(boss)h.push('التكلفة');
- const rows=D.filter(x=>!f||x.f===f).map(x=>{const r=[x.c,x.t,x.m,x.s,x.u,x.d,x.f,S[x.st],x.spec,x.bought];if(boss)r.push(COST[x.id]?COST[x.id].v:'');return r});
+ const rows=D.filter(x=>!f||x.f===f).map(x=>{const r=[x.c,x.t,x.m,x.s,x.u,x.d,x.f,sn(x),x.spec,x.bought];if(boss)r.push(COST[x.id]?COST[x.id].v:'');return r});
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[h,...rows].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`abuhawa-${f||'all'}.csv`;a.click()}
+function exportInks(m){const run=()=>{const inks=STOCK.filter(x=>x.k==='حبر'),wb=XLSX.utils.book_new(),sum=[['نوع الحبر','إجمالي المصروف في '+m,'المتبقي في المخزن']],used={};
+ const rowsOf=x=>(x.log||[]).map(l=>l.split(' | ')).filter(p=>p[0].startsWith(m)).map(p=>[p[0],p[1]||'',+p[2]||1]).sort((a,b)=>a[0]<b[0]?-1:1);
+ inks.forEach(x=>sum.push([x.n,rowsOf(x).reduce((a,y)=>a+y[2],0),x.q]));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'الملخص');
+ inks.forEach(x=>{const r=rowsOf(x),nm=(x.n.replace(/[\[\]:*?\/\\']/g,' ').trim().slice(0,26)||'حبر');let k=nm,i=2;while(used[k.toLowerCase()]||k==='الملخص')k=nm+' '+i++;used[k.toLowerCase()]=1;
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['التاريخ','الموظف','الكمية'],...r,['','الإجمالي',r.reduce((a,y)=>a+y[2],0)]]),k)});
+ XLSX.writeFile(wb,`ink-report-${m}.xlsx`)};
+ if(window.XLSX)run();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=run;sc.onerror=()=>alert('تعذر تحميل مكتبة Excel، اتأكد من النت');document.head.appendChild(sc)}}
 function fromHash(){const h=location.hash;if(h.startsWith('#d=')){const i=D.findIndex(x=>x.id===+h.slice(3));if(i>=0)view=['dev',String(i)]}else if(h.startsWith('#u='))view=['user',...decodeURIComponent(h.slice(3)).split('|')];draw()}
 async function start(){await load();if(D.length)fromHash()}
 app.onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -127,29 +150,64 @@ app.onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
  else if(b.id==='out'){await db.auth.signOut();location.hash='';location.reload()}
  else if(b.id==='add'){const u=val('nu').replace(/,/g,' '),m=val('nm'),k=val('nt');
   if(!u||!m){$l('msg').textContent='اكتب اسم الموظف والموديل';return}
+  const q=view[1]==='المخزن'?Math.max(1,Math.floor(+val('nq'))||1):1;
+  if(view[1]==='المخزن'){const old=D.find(y=>y.f==='المخزن'&&y.t===T[k]&&y.m.trim().toLowerCase()===m.toLowerCase());if(old){b.disabled=true;fail(await db.from('devices').update({n_ok:qo(old)+q}).eq('id',old.id).select().single());await load();go('devs');return}}
   const n=Math.max(0,...D.filter(x=>x.c.startsWith('wanda-'+k+'-')).map(x=>+x.c.split('-')[2]||0))+1;
   const c=val('ncode')||`wanda-${k}-${String(n).padStart(4,'0')}`,bought=val('nb')||null;
   if(D.some(x=>x.c.toLowerCase()===c.toLowerCase())){$l('msg').textContent='الكود ده متسجل قبل كده';return}
   const cost=boss?+val('nco'):0;b.disabled=true;
-  const nw=fail(await db.from('devices').insert({c,bought,t:T[k],m,s:val('ns'),u,d:val('nd'),f:view[1],st:view[1]==='المخزن'?2:0,spec:[val('cpu'),val('ram'),val('hdd')].filter(Boolean).join(' / ')}).select().single());
+  const nw=fail(await db.from('devices').insert({c,bought,t:T[k],m,s:val('ns'),u,d:val('nd'),f:view[1],...(view[1]==='المخزن'?{n_ok:q,n_maint:0,n_bad:0}:{}),spec:[val('cpu'),val('ram'),val('hdd')].filter(Boolean).join(' / ')}).select().single());
   if(cost)fail(await db.from('costs').insert({device_id:nw.id,cost,start:bought||new Date().toISOString().slice(0,10)}));
-  const f=view[1];await load();f==='المخزن'?go('stock'):go('user',f,u)}
+  const f=view[1];await load();f==='المخزن'?go('devs'):go('user',f,u)}
  else if(b.id==='save'){const x=D[+b.dataset.c],c=val('ec'),bought=val('eb')||null;
   if(!c||D.some(y=>y.id!==x.id&&y.c.toLowerCase()===c.toLowerCase()&&c!==x.c)){$l('msg').textContent='الكود فاضي أو متسجل لجهاز تاني';return}
-  const cost=boss?val('eco'):'',nf=val('ef');let st=+val('st');
-  if(x.f==='المخزن'&&nf!=='المخزن'){if(!val('u')||val('u')==='المخزن'){$l('msg').textContent='اكتب اسم الموظف اللي هيستلم';return}if(st===2)st=0}
-  fail(await db.from('devices').update({c,m:val('em'),s:val('es'),d:val('ed'),bought,u:val('u')||'المخزن',st,f:nf,spec:val('sp')}).eq('id',x.id).select().single());
+  const cost=boss?val('eco'):'',nf=val('ef'),was=x.f==='المخزن',nn=id=>Math.max(0,Math.floor(+val(id))||0);let st=was?x.st:+val('st');
+  const cnt=was?{n_ok:nn('qo'),n_maint:nn('qm'),n_bad:nn('qb')}:{};
+  if(was&&nf!=='المخزن'){if(!val('u')||val('u')==='المخزن'){$l('msg').textContent='اكتب اسم الموظف اللي هيستلم';return}
+   if(qt(x)>1){if(qo(x)<1){$l('msg').textContent='مفيش قطعة شغالة في الصف ده';return}
+    const k=Object.keys(T).find(t=>T[t]===x.t)||'OT',mx=Math.max(0,...D.filter(y=>y.c.startsWith('wanda-'+k+'-')).map(y=>+y.c.split('-')[2]||0))+1;
+    const nw=fail(await db.from('devices').insert({c:`wanda-${k}-${String(mx).padStart(4,'0')}`,bought,t:x.t,m:val('em'),s:val('es'),u:val('u'),d:val('ed'),f:nf,st:0,spec:val('sp'),n_ok:1,n_maint:0,n_bad:0}).select().single());
+    fail(await db.from('devices').update({n_ok:qo(x)-1}).eq('id',x.id).select().single());
+    if(cost!=='')fail(await db.from('costs').upsert({device_id:nw.id,cost:+cost,start:bought||new Date().toISOString().slice(0,10)}));
+    const u2=val('u');await load();go('user',nf,u2);return}
+   st=qm(x)?1:0}
+  if(nf==='المخزن'&&!was){cnt.n_ok=1;cnt.n_maint=0;cnt.n_bad=0;st=0}
+  fail(await db.from('devices').update({c,m:val('em'),s:val('es'),d:val('ed'),bought,u:val('u')||'المخزن',st,f:nf,spec:val('sp'),...cnt}).eq('id',x.id).select().single());
   if(cost!=='')fail(await db.from('costs').upsert({device_id:x.id,cost:+cost,start:bought||(COST[x.id]&&COST[x.id].d)||new Date().toISOString().slice(0,10)}));
   await load()}
- else if(b.id==='sadd'){if(val('sn')){fail(await db.from('stock').insert({n:val('sn'),k:val('sk'),q:Math.max(0,+val('sq')||0)}));await load()}}
- else if(b.dataset.a){const x=STOCK[+b.dataset.i],a=b.dataset.a;let q=x.q,bad=x.bad||0;
-  if(a==='add')q++;else if(a==='issue'){fail(await db.rpc('issue_stock',{item:x.id,emp:val('emp'+b.dataset.i)}));await load();return}else if(a==='broke'){if(q)q--;bad++}else if(a==='unbad'&&bad)bad--;
-  fail(await db.from('stock').update({q,bad}).eq('id',x.id));await load()}};
+ else if(b.dataset.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='دوس تاني للمسح';return}
+  const d=fail(await db.from('stock').delete().eq('id',+b.dataset.del).select());if(!d.length)alert('ماتمسحش: شغّل 5_update.sql واتأكد إنك أدمن');await load()}
+ else if(b.dataset.deldev){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='دوس تاني للمسح';return}
+  const d=fail(await db.from('devices').delete().eq('id',+b.dataset.deldev).select());if(!d.length){alert('ماتمسحش: شغّل 7_update.sql واتأكد إنك أدمن');return}await load();go(...b.dataset.back.split(','))}
+ else if(b.dataset.cnt){const [id,k,d]=b.dataset.cnt.split(':'),x=D.find(y=>y.id===+id),fl={o:'n_ok',m:'n_maint',b:'n_bad'}[k],cur={o:qo,m:qm,b:qb}[k](x);b.disabled=true;
+  fail(await db.from('devices').update({[fl]:Math.max(0,cur+(+d))}).eq('id',x.id).select().single());await load()}
+ else if(b.dataset.xl){exportInks(b.dataset.xl)}
+ else if(b.id==='sadd'){const n=val('sn'),q=Math.max(0,Math.floor(+val('sq'))||0);if(n){b.disabled=true;const old=STOCK.find(y=>y.k==='حبر'&&y.n.trim().toLowerCase()===n.toLowerCase());
+  fail(old?await db.from('stock').update({q:old.q+q}).eq('id',old.id):await db.from('stock').insert({n,k:'حبر',q}));await load()}}
+ else if(b.dataset.a){const x=STOCK[+b.dataset.i],a=b.dataset.a,n=Math.max(0,Math.floor(+val('n'+b.dataset.i))||0);let q=x.q;
+  if(a==='name'){const nn=val('nm'+b.dataset.i);if(!nn)return;fail(await db.from('stock').update({n:nn}).eq('id',x.id));await load();return}
+  if(a==='issue'){if(n<1)return;fail(await db.rpc('issue_stock2',{item:x.id,emp:val('emp'+b.dataset.i),n}));await load();return}
+  if(a==='add')q+=n;else if(a==='less')q=Math.max(0,q-n);else if(a==='set')q=n;
+  fail(await db.from('stock').update({q}).eq('id',x.id));await load()}};
+let lp;const reveal=el=>{const d=el&&el.querySelector('[data-del]');if(d)d.hidden=false};
+app.addEventListener('pointerdown',ev=>{const r=ev.target.closest('[data-row]');if(!r||ev.target.closest('input,select,button'))return;clearTimeout(lp);lp=setTimeout(()=>reveal(r),600)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>app.addEventListener(t,()=>clearTimeout(lp)));
+app.addEventListener('contextmenu',ev=>{const r=ev.target.closest('[data-row]');if(r&&r.querySelector('[data-del]')){ev.preventDefault();reveal(r)}});
 app.oninput=ev=>{if(ev.target.id==='q')search(ev.target.value)};
 app.onchange=async ev=>{const t=ev.target;
+ if(t.id==='rm'){if(t.value)go('inks',t.value);return}
+ if(t.dataset.stid){fail(await db.from('devices').update({st:+t.value}).eq('id',+t.dataset.stid).select().single());await load();return}
  if(t.dataset.p){fail(await db.from('profiles').update({role:t.value}).eq('id',t.dataset.p));await load()}
  if(t.id==='file'&&t.files[0]){const f=t.files[0],path=crypto.randomUUID()+'.'+f.name.split('.').pop();fail(await db.storage.from('docs').upload(path,f));fail(await db.from('docs').insert({emp:view[2],path}));await load()}};
-$l('lg').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:val('le'),password:$l('lp').value});if(error){$l('lm').textContent='Wrong email or password';return}$l('lp').value='';start()};
+$l('lg').onclick=async()=>{const btn=$l('lg'),m=$l('lm');m.textContent='';const email=val('le').toLowerCase(),pw=$l('lp').value;
+ if(!email||!pw){m.textContent='اكتب الإيميل والباسورد';return}
+ btn.disabled=true;btn.textContent='...';
+ try{const {error}=await db.auth.signInWithPassword({email,password:pw});
+  if(error){const t=error.message||'';m.textContent=/invalid login/i.test(t)?'الإيميل أو الباسورد غلط':/not confirmed/i.test(t)?'الحساب مش متفعّل: في Supabase افتح Users وعمل Confirm للمستخدم':/rate limit|too many/i.test(t)?'محاولات كتير، استنى دقيقة وجرّب تاني':'خطأ: '+t;return}
+  $l('lp').value='';await start()}
+ catch(x){m.textContent='مفيش اتصال بالسيرفر: '+(x.message||x)}
+ finally{btn.disabled=false;btn.textContent='Sign in'}};
+$l('eye').onclick=()=>{const i=$l('lp');i.type=i.type==='password'?'text':'password';$l('eye').innerHTML=i.type==='password'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>'};
 $l('login').onkeydown=ev=>{if(ev.key==='Enter')$l('lg').click()};
 let timer;const refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!['add','dev'].includes(view[0])&&document.activeElement.tagName!=='INPUT')load()},800)};
 db.channel('all').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe();
@@ -170,9 +228,11 @@ const animate=()=>{const key=view.join('|');if(key===last)return;last=key;
  document.querySelectorAll('#app .tile small').forEach(el=>{const n=parseInt(el.textContent),rest=el.textContent.replace(/^\d+/,'');if(!n)return;const o={v:0};gsap.to(o,{v:n,duration:1,onUpdate:()=>el.textContent=Math.round(o.v)+rest})})};
 const base=draw;draw=function(){base();animate()};
 gsap.from('#fab',{scale:0,duration:.6,delay:.3,ease:'back.out(2)',clearProps:'all'});
-document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('button');if(b)gsap.fromTo(b,{scale:.95},{scale:1,duration:.35,ease:'back.out(3)',clearProps:'scale'})});
+document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('button:not(#fab)');if(b)gsap.fromTo(b,{scale:.95},{scale:1,duration:.35,ease:'back.out(3)',clearProps:'scale'})});
 })();
 </script><script type="module">
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
-</script><script>document.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>document.getElementById('auth').classList.toggle('flip'));</script></body></html>
+</script><script>document.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>document.getElementById('auth').classList.toggle('flip'));</script><script>(()=>{const f=document.getElementById('fab'),o=document.getElementById('it'),set=v=>{o.hidden=!v;f.setAttribute('aria-expanded',v)};
+f.addEventListener('click',()=>set(o.hidden));document.getElementById('itx').addEventListener('click',()=>set(false));
+o.addEventListener('click',e=>{if(e.target===o)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();</script></body></html>
